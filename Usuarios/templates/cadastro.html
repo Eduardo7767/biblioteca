@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Cadastro | Biblioteca{% endblock %}
+
+{% block conteudo %}
+  <div class="py-4">
+    <h1>Cadastro</h1>
+    <p>Bem-vindo à página de cadastro da biblioteca. Aqui você pode criar uma conta para acessar os livros disponíveis.</p>
+    <form method="post" action="{% url 'cadastro-valido' %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="name" class="form-label">Nome</label>
+        <input name="name" type="text" class="form-control{% if errors.name %} is-invalid{% endif %}" id="name" placeholder="Seu nome" value="{{ name|default_if_none:'' }}">
+        {% if errors.name %}
+          <div class="invalid-feedback">{{ errors.name }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input name="email" type="email" class="form-control{% if errors.email %} is-invalid{% endif %}" id="email" placeholder="seu@email.com" value="{{ email|default_if_none:'' }}">
+        {% if errors.email %}
+          <div class="invalid-feedback">{{ errors.email }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Senha</label>
+        <input name="password" type="password" class="form-control{% if errors.password %} is-invalid{% endif %}" id="password" placeholder="Senha">
+        {% if errors.password %}
+          <div class="invalid-feedback">{{ errors.password }}</div>
+        {% endif %}
+      </div>
+      <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+  </div>
+{% endblock %}

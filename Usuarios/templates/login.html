@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block conteudo %}
+  <div class="py-4">
+    <h1>Login</h1>
+    <p>Por favor, preencha os campos abaixo para acessar sua conta e explorar os livros disponíveis em nossa biblioteca.</p>
+    <form method="post" action="{% url 'valida-login' %}">
+      {% csrf_token %}
+      {% if errors.general %}
+        <div class="alert alert-danger">{{ errors.general }}</div>
+      {% endif %}
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input name="email" type="email" class="form-control{% if errors.email %} is-invalid{% endif %}" id="email" placeholder="seu@email.com" value="{{ email|default_if_none:'' }}">
+        {% if errors.email %}
+          <div class="invalid-feedback">{{ errors.email }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Senha</label>
+        <input name="password" type="password" class="form-control{% if errors.password %} is-invalid{% endif %}" id="password" placeholder="Senha">
+        {% if errors.password %}
+          <div class="invalid-feedback">{{ errors.password }}</div>
+        {% endif %}
+      </div>
+      <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+  </div>
+{% endblock %}

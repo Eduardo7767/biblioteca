@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Biblioteca{% endblock %}
+
+{% block conteudo %}
+  <div class="py-4">
+    <h1>Bem-vindo à Biblioteca</h1>
+    {% if not request.session.usuario_id %}
+      <p>Aqui você pode acessar sua conta ou cadastrar um novo usuário.</p>
+    {% endif %}
+    <div class="mt-4">
+      {% if not request.session.usuario_id %}
+        <a href="{% url 'login' %}" class="btn btn-primary me-2">Entrar</a>
+        <a href="{% url 'cadastro' %}" class="btn btn-outline-secondary">Cadastrar</a>
+        {% for livro in livros %}
+          <div class="card mb-3" style="max-width: 540px;">
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img src="{{ livro.capa.url }}" class="img-fluid rounded-start" alt="{{ livro.nome }}">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title">{{ livro.nome }}</h5>
+                  <p class="card-text">Autor: {{ livro.autor }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <a href="{% url 'listar_livros' %}" class="btn btn-success">Ver meus livros</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
